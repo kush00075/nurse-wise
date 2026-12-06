@@ -1972,6 +1972,21 @@ main{width:100%;max-width:1280px;margin:0 auto;padding:28px 28px 56px}
   #romeRef .ref-grid > div{margin-bottom:12px;break-inside:avoid}
   #romeRef .ref-steps{font-size:10.5pt}
 }
+/* ---------- Mobile Topbar Order & Viewport Overflow Fixes ---------- */
+html,body,.app,main{overflow-x:clip;max-width:100%;box-sizing:border-box}
+.panel,.card{min-width:0;max-width:100%;box-sizing:border-box}
+.topbar .side-brand{order:0!important}
+.topbar .side-brand .sub2{display:block!important}
+.topbar .tb-right{order:1!important}
+@media (max-width:1024px){
+  main{padding:18px 14px calc(40px + env(safe-area-inset-bottom, 0px)) !important}
+}
+@media (max-width:767.98px){
+  .topbar{flex-wrap:wrap!important;row-gap:8px!important;padding-bottom:10px!important}
+  .topbar .side-brand{order:0!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important}
+  .topbar .tb-right{order:1!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:6px!important}
+  .topbar .lic-badge:not([hidden]){margin-right:auto!important;flex:0 1 auto!important;max-width:none!important;min-width:0!important}
+}
 </style>
 </head>
 <body data-tab="abg">
@@ -2531,11 +2546,11 @@ renderXP();
 })();
 
 /* ---------- Psychological Auth Gate (Activation Key) + Backup & Restore ---------- */
-const VALID_ACTIVATION_KEYS = ['NWABG-2026', 'emirmaster'];
+const VALID_ACTIVATION_KEYS = ['5739TRN6V4', 'emirmaster'];
 function isValidActivationKey(raw){
   if(!raw) return false;
   const trimmed = raw.trim();
-  return trimmed === 'NWABG-2026' || trimmed.toLowerCase() === 'emirmaster';
+  return trimmed === '5739TRN6V4' || trimmed.toLowerCase() === 'emirmaster';
 }
 function applyLicense(name){
   const cleanName = (name || 'Student Nurse').trim();
@@ -2572,7 +2587,7 @@ $('licForm').addEventListener('submit', e => {
     if(!isValidActivationKey(rawKey)){
       return err('Invalid Key');
     }
-    verifiedPendingKey = rawKey === 'NWABG-2026' ? 'NWABG-2026' : 'emirmaster';
+    verifiedPendingKey = rawKey === '5739TRN6V4' ? '5739TRN6V4' : 'emirmaster';
     $('authStep1').hidden = true;
     $('authStep2').hidden = false;
     setTimeout(() => { if($('licName')) $('licName').focus(); }, 50);
@@ -2580,7 +2595,7 @@ $('licForm').addEventListener('submit', e => {
   }
   const name = ($('licName').value || '').trim();
   if(name.length < 2) return err('Please enter your Licensed Name to complete activation.');
-  const finalKey = verifiedPendingKey || 'NWABG-2026';
+  const finalKey = verifiedPendingKey || '5739TRN6V4';
   try{
     localStorage.setItem('nw_abg_activation_key', finalKey);
     localStorage.setItem('nw_abg_license_code', finalKey);

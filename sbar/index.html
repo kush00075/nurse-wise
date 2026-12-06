@@ -1684,6 +1684,35 @@ main{width:100%;max-width:1280px;margin:0 auto;padding:28px 28px 56px}
   .f2{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
   textarea,input,select{border:1px solid #aaa!important;font-size:9.5pt!important;padding:5px 7px!important}
 }
+/* ---------- Mobile Topbar Order & Viewport Overflow Fixes ---------- */
+html,body,.app,main{overflow-x:clip;max-width:100%;box-sizing:border-box}
+.panel,.card{min-width:0;max-width:100%;box-sizing:border-box}
+.topbar .side-brand{order:0!important}
+.topbar .side-brand .sub2{display:block!important}
+.topbar .tb-right{order:1!important}
+@media (max-width:1024px){
+  main{padding:18px 14px calc(40px + env(safe-area-inset-bottom, 0px)) !important}
+}
+@media (max-width:767.98px){
+  .topbar{flex-wrap:wrap!important;row-gap:8px!important;padding-bottom:10px!important}
+  .topbar .side-brand{order:0!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important}
+  .topbar .tb-right{order:1!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:6px!important}
+  .topbar .lic-badge:not([hidden]){margin-right:auto!important;flex:0 1 auto!important;max-width:none!important;min-width:0!important}
+}
+/* ---------- SBAR Mobile Overflow & Preset Wrapping Fix ---------- */
+.studio-bar,.studio-card,.prep-grid,.prep-grid > *,.sbar-sec{min-width:0;max-width:100%;box-sizing:border-box}
+.studio-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0}
+.studio-head b{min-width:0;overflow-wrap:anywhere}
+.studio-count{flex-shrink:0}
+#sbarPresets{display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;gap:8px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-bottom:0!important}
+#sbarPresets button{font-size:13px!important;padding:6px 12px!important;max-width:100%!important;white-space:normal!important;text-align:left!important;box-sizing:border-box!important;flex:0 1 auto!important}
+@media (max-width:767.98px){
+  .studio-bar,.prep-grid{grid-template-columns:minmax(0,1fr)!important}
+  .slot-save-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important}
+  .slot-save-row input{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+  .slot-save-row .btn{flex:1 1 calc(50% - 4px)!important;min-width:0!important;justify-content:center!important}
+  .sbar-toolbar .btn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body data-tab="sbar">
@@ -1755,7 +1784,7 @@ main{width:100%;max-width:1280px;margin:0 auto;padding:28px 28px 56px}
         <span class="studio-count">6 Templates</span>
       </div>
       <p class="sub" style="margin:0 0 8px;font-size:0.76rem">Load a realistic bedside call or shift-report template in one tap:</p>
-      <div class="row chips" id="sbarPresets"></div>
+      <div class="row" id="sbarPresets"></div>
     </div>
   </div>
   <div class="sbar-toolbar noprint">
@@ -2132,11 +2161,11 @@ nwTouchStreak();
 renderXP();
 
 /* ---------- Psychological Auth Gate (Activation Key) + Backup & Restore ---------- */
-const VALID_ACTIVATION_KEYS = ['NWSBAR-2026', 'emirmaster'];
+const VALID_ACTIVATION_KEYS = ['3815BQF4Y7', 'emirmaster'];
 function isValidActivationKey(raw){
   if(!raw) return false;
   const trimmed = raw.trim();
-  return trimmed === 'NWSBAR-2026' || trimmed.toLowerCase() === 'emirmaster';
+  return trimmed === '3815BQF4Y7' || trimmed.toLowerCase() === 'emirmaster';
 }
 function applyLicense(name){
   const cleanName = (name || 'Student Nurse').trim();
@@ -2169,7 +2198,7 @@ $('licForm').addEventListener('submit', e => {
     if(!isValidActivationKey(rawKey)){
       return err('Invalid Key');
     }
-    verifiedPendingKey = rawKey === 'NWSBAR-2026' ? 'NWSBAR-2026' : 'emirmaster';
+    verifiedPendingKey = rawKey === '3815BQF4Y7' ? '3815BQF4Y7' : 'emirmaster';
     $('authStep1').hidden = true;
     $('authStep2').hidden = false;
     setTimeout(() => { if($('licName')) $('licName').focus(); }, 50);
@@ -2177,7 +2206,7 @@ $('licForm').addEventListener('submit', e => {
   }
   const name = ($('licName').value || '').trim();
   if(name.length < 2) return err('Please enter your Licensed Name to complete activation.');
-  const finalKey = verifiedPendingKey || 'NWSBAR-2026';
+  const finalKey = verifiedPendingKey || '3815BQF4Y7';
   try{
     localStorage.setItem('nw_sbar_activation_key', finalKey);
     localStorage.setItem('nw_sbar_license_code', finalKey);

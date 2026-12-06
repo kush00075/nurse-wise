@@ -1954,6 +1954,26 @@ main{width:100%;max-width:1280px;margin:0 auto;padding:28px 28px 56px}
   .topbar #themeBtn{padding:8px 10px}
   .topbar .side-brand .sub2{font-size:.56rem}
 }
+/* ---------- Mobile Topbar Order & Viewport Overflow Fixes ---------- */
+html,body,.app,main{overflow-x:clip;max-width:100%;box-sizing:border-box}
+.panel,.card{min-width:0;max-width:100%;box-sizing:border-box}
+.topbar .side-brand{order:0!important}
+.topbar .side-brand .sub2{display:block!important}
+.topbar .tb-right{order:1!important}
+@media (max-width:1024px){
+  main{padding:18px 14px calc(40px + env(safe-area-inset-bottom, 0px)) !important}
+}
+@media (max-width:767.98px){
+  .topbar{flex-wrap:wrap!important;row-gap:8px!important;padding-bottom:10px!important}
+  .topbar .side-brand{order:0!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important}
+  .topbar .tb-right{order:1!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:6px!important}
+  .topbar .lic-badge:not([hidden]){margin-right:auto!important;flex:0 1 auto!important;max-width:none!important;min-width:0!important}
+}
+@media (max-width:639.98px){
+  .labs-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+  .labs-toolbar .search{grid-column:1 / -1!important;width:100%!important;max-width:100%!important;flex:none!important}
+  .labs-toolbar #fcToggle,.labs-toolbar #printLabs{width:100%!important;min-width:0!important;justify-content:center!important;text-align:center!important;padding:9px 10px!important;font-size:.78rem!important;white-space:normal!important;line-height:1.25!important}
+}
 </style>
 </head>
 <body data-tab="labs">
@@ -2032,8 +2052,8 @@ main{width:100%;max-width:1280px;margin:0 auto;padding:28px 28px 56px}
       <div class="bt"><span class="tox">Benzodiazepines</span><span class="arr">&rarr;</span><span class="anti">Flumazenil</span></div>
       <div class="bt"><span class="tox">Salicylates</span><span class="arr">&rarr;</span><span class="anti">Sodium Bicarbonate / Dialysis</span></div>
     </div>
-    <div class="row noprint" style="margin-bottom:12px">
-      <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="labSearch" type="search" placeholder="Search labs, ranges, antidotes (press / to focus)..." aria-label="Search labs" style="padding-right:36px"><button type="button" id="labSearchClear" aria-label="Clear search" hidden>&times;</button></div>
+    <div class="row labs-toolbar noprint" style="margin-bottom:12px">
+      <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="labSearch" type="search" placeholder="Search labs, ranges, or antidotes..." aria-label="Search labs" style="padding-right:36px"><button type="button" id="labSearchClear" aria-label="Clear search" hidden>&times;</button></div>
       <button class="btn fcbtn" id="fcToggle" type="button"></button>
       <button class="btn primary" id="printLabs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="7" y="14" width="10" height="7"/></svg>Print Clean PDF Cheat Sheet</button>
     </div>
@@ -2617,11 +2637,11 @@ fcButtonText();
 renderLabs();
 
 /* ---------- Psychological Auth Gate (Activation Key) + Backup & Restore ---------- */
-const VALID_ACTIVATION_KEYS = ['NWLABS-2026', 'emirmaster'];
+const VALID_ACTIVATION_KEYS = ['8492KXP7M3', 'emirmaster'];
 function isValidActivationKey(raw){
   if(!raw) return false;
   const trimmed = raw.trim();
-  return trimmed === 'NWLABS-2026' || trimmed.toLowerCase() === 'emirmaster';
+  return trimmed === '8492KXP7M3' || trimmed.toLowerCase() === 'emirmaster';
 }
 function applyLicense(name){
   const cleanName = (name || 'Student Nurse').trim();
@@ -2658,7 +2678,7 @@ $('licForm').addEventListener('submit', e => {
     if(!isValidActivationKey(rawKey)){
       return err('Invalid Key');
     }
-    verifiedPendingKey = rawKey === 'NWLABS-2026' ? 'NWLABS-2026' : 'emirmaster';
+    verifiedPendingKey = rawKey === '8492KXP7M3' ? '8492KXP7M3' : 'emirmaster';
     $('authStep1').hidden = true;
     $('authStep2').hidden = false;
     setTimeout(() => { if($('licName')) $('licName').focus(); }, 50);
@@ -2666,7 +2686,7 @@ $('licForm').addEventListener('submit', e => {
   }
   const name = ($('licName').value || '').trim();
   if(name.length < 2) return err('Please enter your Licensed Name to complete activation.');
-  const finalKey = verifiedPendingKey || 'NWLABS-2026';
+  const finalKey = verifiedPendingKey || '8492KXP7M3';
   try{
     localStorage.setItem('nw_labs_activation_key', finalKey);
     localStorage.setItem('nw_labs_license_code', finalKey);
